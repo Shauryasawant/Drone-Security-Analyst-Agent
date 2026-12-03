@@ -96,20 +96,6 @@ The database and prototype are designed for a single patrol workspace. For
 larger deployments, move media to object storage, use a managed database, and
 persist generated summaries so multiple users do not repeat the same work.
 
-## Demo walkthrough
-
-1. Select **Sample drone video** to preview the provided aerial clip before
-   processing. The displayed counts are saved analysis results; click
-   **Process sample video** to rerun analysis and create fresh tracked playback,
-   annotated thumbnails, and selected-frame captions. The person-related alert
-   is explicitly a review prompt, not a confirmed loitering finding.
-2. Review the video, then ask the **AI Analyst Agent** questions such as
-   “Show all truck events” or “What happened near the gate?” The agent uses
-   Gemini when configured and falls back to local SQLite tools when unavailable.
-3. Review deterministic alerts directly below the agent, then explore the
-   **Live Log**, **Indexed Frames**, and **Video Summary** tabs.
-4. Request AI follow-up recommendations for alerts, or use the local
-   rule-based fallback if Gemini is unavailable.
 
 ## Deployment notes
 
