@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.db
+*.sqlite
+*.sqlite3
+*.pt
+data/video/frames/
+data/video/person_frames/
+data/video/uploads/
+data/video/*_annotated.mp4

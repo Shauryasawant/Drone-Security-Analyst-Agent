@@ -1,0 +1,42 @@
+{
+  "cooldown_minutes": 10,
+  "loitering": {
+    "minimum_duration_minutes": 2,
+    "maximum_observation_gap_minutes": 5,
+    "night_only": true,
+    "night_start": "22:00",
+    "night_end": "06:00",
+    "severity": "medium"
+  },
+  "restricted_zone": {
+    "zones": ["restricted_zone"],
+    "object_types": ["person", "truck", "car", "van", "bus", "motorcycle"],
+    "severity": "high"
+  },
+  "repeat_vehicle": {
+    "minimum_sightings_per_day": 2,
+    "object_types": ["truck", "car", "van", "bus", "motorcycle"],
+    "severity": "medium"
+  },
+  "vehicle_activity": {
+    "minimum_tracks_per_zone": 40,
+    "window_minutes": 5,
+    "object_types": ["truck", "car", "van", "bus", "motorcycle"],
+    "severity": "low"
+  },
+  "person_near_vehicle_demo": {
+    "maximum_bbox_distance_pixels": 80,
+    "maximum_observation_gap_seconds": 2,
+    "minimum_observations": 3,
+    "minimum_duration_seconds": 1,
+    "vehicle_types": ["truck", "car", "van", "bus", "motorcycle"],
+    "severity": "low"
+  },
+  "safety": {
+    "low_battery_percent": 20,
+    "minimum_altitude_m": 5,
+    "maximum_altitude_m": 50,
+    "maximum_telemetry_gap_minutes": 60,
+    "severity": "high"
+  }
+}

@@ -1,0 +1,9 @@
+python-dotenv
+google-genai
+mistralai
+streamlit
+opencv-python-headless
+imageio-ffmpeg
+ultralytics
+lap>=0.5.12
+pytest
