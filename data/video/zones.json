@@ -1,0 +1,14 @@
+{
+  "image_width": 1280,
+  "image_height": 720,
+  "coordinate_system": "pixels from the top-left corner",
+  "zones": [
+    {
+      "name": "property_view",
+      "x_min": 0,
+      "y_min": 0,
+      "x_max": 1280,
+      "y_max": 720
+    }
+  ]
+}

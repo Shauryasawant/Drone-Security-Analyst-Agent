@@ -114,11 +114,14 @@ persist generated summaries so multiple users do not repeat the same work.
 ## Deployment notes
 
 For Streamlit Community Cloud, deploy `app.py` from the repository root and add
-`GEMINI_API_KEY` under the app's **Secrets** settings. For Hugging Face Spaces,
-use the Streamlit SDK and add the same variable through Space **Settings →
-Secrets**. Do not put keys in source files or commit `.env`. Video processing
-uses local CPU and disk; for a production deployment, persist uploaded videos
-and generated SQLite data outside the ephemeral app filesystem.
+a top-level `GEMINI_API_KEY = "..."` entry under the app's **Manage app →
+Settings → Secrets**. The app reads Streamlit secrets as well as environment
+variables, so the dashboard switches to Gemini for captions, summaries, and
+evidence-based Q&A when this key is configured. For Hugging Face Spaces, use the
+Streamlit SDK and add the same variable through Space **Settings → Secrets**.
+Do not put keys in source files or commit `.env`. Video processing uses local
+CPU and disk; for a production deployment, persist uploaded videos and generated
+SQLite data outside the ephemeral app filesystem.
 
 ## Design experiments and limitations
 

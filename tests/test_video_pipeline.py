@@ -15,6 +15,7 @@ from src.rules import AlertRules
 from src.schema import Event, Telemetry
 from src.store import SQLiteStore
 from src.video_pipeline import (
+    DEFAULT_ZONE_CONFIG_PATH,
     Detection,
     GeminiFrameCaptioner,
     MistralFrameCaptioner,
@@ -23,6 +24,7 @@ from src.video_pipeline import (
     _annotate_detections,
     _assign_detection_zone,
     _aggregate_track_events,
+    _load_zone_configuration,
     run_video_pipeline,
     _write_annotated_video,
 )
@@ -56,6 +58,13 @@ class FakeCaptioner:
     def caption(self, image: Any) -> str:
         self.calls += 1
         return f"Sampled aerial frame {self.calls}."
+
+
+def test_bundled_zone_configuration_is_available() -> None:
+    configuration = _load_zone_configuration(DEFAULT_ZONE_CONFIG_PATH)
+
+    assert (configuration.image_width, configuration.image_height) == (1280, 720)
+    assert [zone.name for zone in configuration.rectangles] == ["property_view"]
 
 
 def test_real_clip_runs_through_pipeline_with_fused_telemetry(
